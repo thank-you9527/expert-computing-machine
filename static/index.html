@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MONKEY MEME</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/main.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="heading"><h1>MONKEY MEME</h1><button id="add" class="primary">＋ 新增梗圖</button></div>
+  <form id="search"><input id="query" type="search" aria-label="搜尋梗圖" placeholder="搜尋標題、標籤、備註" maxlength="300"><button>搜尋</button></form>
+</header>
+<main>
+  <p id="stats"></p>
+  <p id="status" role="status"></p>
+  <section id="grid" aria-label="搜尋結果"></section>
+  <button id="more" hidden>載入更多</button>
+</main>
+<dialog id="editor">
+  <form id="entry">
+    <div class="heading"><h2 id="editor-title">新增梗圖</h2><button id="close-editor" type="button">關閉</button></div>
+    <div id="drop" class="drop">
+      <p>貼上或拖曳一張圖片</p>
+      <button id="paste-image" type="button">貼上圖片</button>
+      <label for="file">選擇圖片</label>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp">
+    </div>
+    <img id="draft" alt="待儲存圖片預覽" hidden>
+    <label>標題<input id="title" maxlength="200" required></label>
+    <label>標籤（用逗號分隔）<input id="tags"></label>
+    <label>備註<textarea id="notes" maxlength="4000" rows="3"></textarea></label>
+    <p id="entry-status" role="status"></p>
+    <button class="primary" id="save">儲存</button>
+  </form>
+</dialog>
+<dialog id="viewer">
+  <div class="heading"><h2 id="viewer-title"></h2><button id="close-viewer">關閉</button></div>
+  <img id="full" alt="">
+  <p id="viewer-notes"></p>
+</dialog>
+<dialog id="confirm">
+  <form method="dialog">
+    <h2>刪除梗圖</h2>
+    <p id="delete-message"></p>
+    <button value="cancel" autofocus>取消</button>
+    <button value="delete" class="danger">確認刪除</button>
+  </form>
+</dialog>
+</body>
+</html>
